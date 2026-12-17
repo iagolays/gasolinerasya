@@ -96,7 +96,8 @@ async function descargar(): Promise<{ raw: RawResponse; text: string }> {
         return await pedir(f.url);
       } catch (err) {
         ultimoError = err;
-        log(`  Falló: ${err instanceof Error ? err.message : String(err)}`);
+        const causa = err instanceof Error && err.cause ? ` (${String((err.cause as Error).message ?? err.cause)})` : '';
+        log(`  Falló: ${err instanceof Error ? err.message : String(err)}${causa}`);
         if (intento < f.intentos) await esperar(Math.min(30_000, 2_000 * 2 ** (intento - 1)));
       }
     }
