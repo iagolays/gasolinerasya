@@ -29,7 +29,7 @@ import {
 } from '../lib/data';
 import { FUEL_ORDER } from '../lib/fuels';
 import type { FuelKey } from '../lib/types';
-import { dateTime, int } from '../components/util/format';
+import { dateTime, dayMonth, int, isDaily } from '../components/util/format';
 import { avgList, cap, fuelName, priceU, spreadSentence, theFuel, vsAvg } from '../components/util/texts';
 import { placeOf } from '../components/util/places';
 
@@ -91,15 +91,19 @@ const description = `Precio medio hoy: ${avgList(national)}. Compara ${int(stati
   ]}
 >
   <section class="hero">
-    <p class="kicker">Actualizado el <time datetime={updatedAt.toISOString()}>{dateTime(updatedAt)}</time></p>
+    <p class="kicker">
+      {isDaily(updatedAt)
+        ? <>Precios del <time datetime={updatedAt.toISOString()}>{dayMonth(updatedAt)}</time></>
+        : <>Actualizado el <time datetime={updatedAt.toISOString()}>{dateTime(updatedAt)}</time></>}
+    </p>
     <h1>Precio de la gasolina y el diésel hoy en España</h1>
     <p class="lead">
-      Compara los precios de las {int(stations.length)} gasolineras de España con datos oficiales que se actualizan cada hora.
+      Compara los precios de las {int(stations.length)} gasolineras de España con datos oficiales que se actualizan cada {isDaily(updatedAt) ? 'día' : 'hora'}.
       Busca tu municipio o mira cuáles son las más baratas cerca de ti.
     </p>
     {national.gasolina95 && national.diesel && (
       <p class="answer">
-        Hoy, {dateTime(updatedAt)}, el precio medio de la <strong>gasolina 95</strong> en España es de{' '}
+        {isDaily(updatedAt) ? 'Con los últimos datos oficiales, del' : 'Hoy,'} {dateTime(updatedAt)}, el precio medio de la <strong>gasolina 95</strong> en España es de{' '}
         <strong>{priceU(national.gasolina95.avg, 'gasolina95')}</strong> y el del <strong>diésel</strong>, de{' '}
         <strong>{priceU(national.diesel.avg, 'diesel')}</strong>. La gasolina 95 más barata está a {priceU(national.gasolina95.min, 'gasolina95')}.
       </p>

@@ -69,9 +69,25 @@ const fmtDate = new Intl.DateTimeFormat('es-ES', {
 });
 const fmtShortDate = new Intl.DateTimeFormat('es-ES', { timeZone: 'UTC', day: 'numeric', month: 'short' });
 
-/** "26 de octubre de 2026, 0:18" */
+const fmtHourMin = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+const fmtDayMonth = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', day: 'numeric', month: 'long' });
+
+/**
+ * true si los datos son del histórico diario del Ministerio (hora 00:00 en la península).
+ * Pasa mientras la API en vivo no funcione (ver scripts/fetch-data.ts): son precios de un día, sin hora.
+ */
+export function isDaily(d: Date): boolean {
+  return fmtHourMin.format(d) === '00:00';
+}
+
+/** "26 de octubre de 2026, 0:18"; sin hora si los datos son diarios ("16 de diciembre de 2026") */
 export function dateTime(d: Date): string {
-  return fmtDateTime.format(d);
+  return isDaily(d) ? fmtDate.format(d) : fmtDateTime.format(d);
+}
+
+/** "16 de diciembre" */
+export function dayMonth(d: Date): string {
+  return fmtDayMonth.format(d);
 }
 export function date(d: Date): string {
   return fmtDate.format(d);
