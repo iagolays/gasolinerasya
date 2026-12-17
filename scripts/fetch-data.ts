@@ -20,7 +20,6 @@ const DATASET_PATH = join(ROOT, 'src/data/generated/dataset.json');
 const MIN_PATH = join(ROOT, 'public/data/stations.min.json');
 const HISTORY_PATH = join(ROOT, 'data/history/history.json');
 
-const MAX_INTENTOS = 5;
 const TIMEOUT_MS = 90_000;
 /** Por debajo de esto consideramos que la respuesta está incompleta. */
 const MIN_ESTACIONES = 5_000;
@@ -52,25 +51,54 @@ function validar(raw: unknown): raw is RawResponse {
   );
 }
 
-/** Descarga la API con reintentos y espera creciente (la API da 503 a menudo). */
+/** Fecha DD-MM-AAAA (hora peninsular) de hace `dias` días, como la pide EstacionesTerrestresHist. */
+function fechaHist(dias: number): string {
+  const d = new Date(Date.now() - dias * 86_400_000);
+  const [y, m, dd] = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(d).split('-');
+  return `${dd}-${m}-${y}`;
+}
+
+/**
+ * Fuentes por orden de preferencia. Desde el 2026-12-02 el host antiguo da 503 y el nuevo devuelve
+ * la lista en vivo vacía; el histórico diario sí funciona, así que es el último recurso antes de la caché.
+ */
+function fuentes(): { nombre: string; url: string; intentos: number }[] {
+  return [
+    { nombre: 'API en vivo', url: SITE.dataSource.api, intentos: 2 },
+    { nombre: 'API en vivo (host nuevo)', url: `${API_NUEVA}/EstacionesTerrestres/`, intentos: 2 },
+    { nombre: `histórico ${fechaHist(0)}`, url: `${API_NUEVA}/EstacionesTerrestresHist/${fechaHist(0)}`, intentos: 1 },
+    { nombre: `histórico ${fechaHist(1)}`, url: `${API_NUEVA}/EstacionesTerrestresHist/${fechaHist(1)}`, intentos: 3 },
+  ];
+}
+
+const API_NUEVA = 'https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes';
+
+/** Pide una URL de la API y valida la respuesta. */
+async function pedir(url: string): Promise<{ raw: RawResponse; text: string }> {
+  const res = await fetch(url, {
+    headers: { Accept: 'application/json', 'User-Agent': `${SITE.name} (+${SITE.url})` },
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}`);
+  const text = await res.text();
+  const raw: unknown = JSON.parse(text);
+  if (!validar(raw)) throw new Error('Respuesta sin datos válidos o incompleta');
+  return { raw, text };
+}
+
+/** Prueba cada fuente con reintentos y espera creciente (la API da 503 a menudo). */
 async function descargar(): Promise<{ raw: RawResponse; text: string }> {
   let ultimoError: unknown;
-  for (let intento = 1; intento <= MAX_INTENTOS; intento++) {
-    try {
-      log(`Descargando (intento ${intento}/${MAX_INTENTOS})…`);
-      const res = await fetch(SITE.dataSource.api, {
-        headers: { Accept: 'application/json', 'User-Agent': `${SITE.name} (+${SITE.url})` },
-        signal: AbortSignal.timeout(TIMEOUT_MS),
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}`);
-      const text = await res.text();
-      const raw: unknown = JSON.parse(text);
-      if (!validar(raw)) throw new Error('Respuesta sin datos válidos o incompleta');
-      return { raw, text };
-    } catch (err) {
-      ultimoError = err;
-      log(`  Falló: ${err instanceof Error ? err.message : String(err)}`);
-      if (intento < MAX_INTENTOS) await esperar(Math.min(30_000, 2_000 * 2 ** (intento - 1)));
+  for (const f of fuentes()) {
+    for (let intento = 1; intento <= f.intentos; intento++) {
+      try {
+        log(`Descargando ${f.nombre} (intento ${intento}/${f.intentos})…`);
+        return await pedir(f.url);
+      } catch (err) {
+        ultimoError = err;
+        log(`  Falló: ${err instanceof Error ? err.message : String(err)}`);
+        if (intento < f.intentos) await esperar(Math.min(30_000, 2_000 * 2 ** (intento - 1)));
+      }
     }
   }
   throw ultimoError instanceof Error ? ultimoError : new Error(String(ultimoError));
