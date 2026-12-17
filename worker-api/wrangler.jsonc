@@ -1,0 +1,10 @@
+// Worker aparte del de la web: proxy de la API del Ministerio (ver index.ts).
+// Se despliega a mano: cd worker-api && npx wrangler deploy
+{
+	"name": "gasolinerasya-api",
+	"main": "./index.ts",
+	"compatibility_date": "2026-10-19",
+	"workers_dev": true,
+	// Ejecutar siempre en Madrid: el Ministerio corta las conexiones de fuera de España.
+	"placement": { "mode": "targeted", "region": "gcp:europe-southwest1" }
+}

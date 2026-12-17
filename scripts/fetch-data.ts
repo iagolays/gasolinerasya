@@ -60,17 +60,22 @@ function fechaHist(dias: number): string {
 
 /**
  * Fuentes por orden de preferencia. Desde el 2026-12-02 el host antiguo da 503 y el nuevo devuelve
- * la lista en vivo vacía; el histórico diario sí funciona, así que es el último recurso antes de la caché.
+ * la lista en vivo vacía; el histórico diario (precios del día anterior) sí funciona. El host nuevo
+ * no acepta conexiones desde GitHub Actions, así que se pide a través del Worker worker-api/ (en Madrid);
+ * el acceso directo queda para cuando se ejecuta en local.
  */
 function fuentes(): { nombre: string; url: string; intentos: number }[] {
   return [
     { nombre: 'API en vivo', url: SITE.dataSource.api, intentos: 2 },
-    { nombre: 'API en vivo (host nuevo)', url: `${API_NUEVA}/EstacionesTerrestres/`, intentos: 2 },
-    { nombre: `histórico ${fechaHist(0)}`, url: `${API_NUEVA}/EstacionesTerrestresHist/${fechaHist(0)}`, intentos: 1 },
-    { nombre: `histórico ${fechaHist(1)}`, url: `${API_NUEVA}/EstacionesTerrestresHist/${fechaHist(1)}`, intentos: 3 },
+    { nombre: 'API en vivo (proxy)', url: `${PROXY}/vivo`, intentos: 1 },
+    { nombre: `histórico ${fechaHist(0)} (proxy)`, url: `${PROXY}/hist/${fechaHist(0)}`, intentos: 1 },
+    { nombre: `histórico ${fechaHist(1)} (proxy)`, url: `${PROXY}/hist/${fechaHist(1)}`, intentos: 3 },
+    { nombre: `histórico ${fechaHist(1)} (directo)`, url: `${API_NUEVA}/EstacionesTerrestresHist/${fechaHist(1)}`, intentos: 1 },
   ];
 }
 
+/** Worker de worker-api/ que reenvía las peticiones a API_NUEVA desde Madrid. */
+const PROXY = 'https://gasolinerasya-api.gasolineras.workers.dev';
 const API_NUEVA = 'https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes';
 
 /** Pide una URL de la API y valida la respuesta. */
