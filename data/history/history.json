@@ -25540,5 +25540,461 @@
     "adblue": 1.255
    }
   }
+ },
+ {
+  "date": "2026-12-21",
+  "national": {
+   "gasolina95": 1.45,
+   "diesel": 1.635,
+   "gasolina98": 1.629,
+   "dieselPremium": 1.735,
+   "glp": 1.155,
+   "gnc": 2.059,
+   "adblue": 0.949
+  },
+  "provinces": {
+   "10": {
+    "gasolina95": 1.459,
+    "diesel": 1.685,
+    "gasolina98": 1.639,
+    "dieselPremium": 1.785,
+    "glp": 1.165,
+    "gnc": 2.024,
+    "adblue": 0.949
+   },
+   "11": {
+    "gasolina95": 1.435,
+    "diesel": 1.619,
+    "gasolina98": 1.602,
+    "dieselPremium": 1.712,
+    "glp": 1.192,
+    "gnc": 2.059,
+    "adblue": 0.95
+   },
+   "12": {
+    "gasolina95": 1.479,
+    "diesel": 1.625,
+    "gasolina98": 1.669,
+    "dieselPremium": 1.735,
+    "glp": 1.199,
+    "gnc": 1.279,
+    "adblue": 0.94
+   },
+   "13": {
+    "gasolina95": 1.435,
+    "diesel": 1.679,
+    "gasolina98": 1.609,
+    "dieselPremium": 1.759,
+    "glp": 1.158,
+    "gnc": 2.181,
+    "adblue": 0.9
+   },
+   "14": {
+    "gasolina95": 1.435,
+    "diesel": 1.679,
+    "gasolina98": 1.609,
+    "dieselPremium": 1.765,
+    "glp": 1.155,
+    "gnc": 2.181,
+    "adblue": 0.95
+   },
+   "15": {
+    "gasolina95": 1.449,
+    "diesel": 1.655,
+    "gasolina98": 1.629,
+    "dieselPremium": 1.739,
+    "glp": 1.119,
+    "gnc": 2.109,
+    "adblue": 0.9
+   },
+   "16": {
+    "gasolina95": 1.489,
+    "diesel": 1.645,
+    "gasolina98": 1.629,
+    "dieselPremium": 1.754,
+    "glp": 1.164,
+    "gnc": 2.059,
+    "adblue": 0.905
+   },
+   "17": {
+    "gasolina95": 1.459,
+    "diesel": 1.619,
+    "gasolina98": 1.625,
+    "dieselPremium": 1.719,
+    "glp": 1.149,
+    "gnc": 2.005,
+    "adblue": 0.91
+   },
+   "18": {
+    "gasolina95": 1.449,
+    "diesel": 1.629,
+    "gasolina98": 1.609,
+    "dieselPremium": 1.725,
+    "glp": 1.089,
+    "gnc": 2.181,
+    "adblue": 0.899
+   },
+   "19": {
+    "gasolina95": 1.505,
+    "diesel": 1.689,
+    "gasolina98": 1.665,
+    "dieselPremium": 1.759,
+    "glp": 1.069,
+    "gnc": 2.089,
+    "adblue": 0.879
+   },
+   "20": {
+    "gasolina95": 1.509,
+    "diesel": 1.695,
+    "gasolina98": 1.669,
+    "dieselPremium": 1.775,
+    "glp": 1.159,
+    "gnc": 1.949,
+    "adblue": 0.99
+   },
+   "21": {
+    "gasolina95": 1.509,
+    "diesel": 1.689,
+    "gasolina98": 1.669,
+    "dieselPremium": 1.779,
+    "glp": 1.155,
+    "adblue": 0.955
+   },
+   "22": {
+    "gasolina95": 1.454,
+    "diesel": 1.629,
+    "gasolina98": 1.599,
+    "dieselPremium": 1.719,
+    "glp": 1.225,
+    "adblue": 0.795
+   },
+   "23": {
+    "gasolina95": 1.449,
+    "diesel": 1.689,
+    "gasolina98": 1.625,
+    "dieselPremium": 1.774,
+    "glp": 1.109,
+    "gnc": 1.934,
+    "adblue": 0.923
+   },
+   "24": {
+    "gasolina95": 1.449,
+    "diesel": 1.644,
+    "gasolina98": 1.605,
+    "dieselPremium": 1.729,
+    "glp": 1.184,
+    "adblue": 0.819
+   },
+   "25": {
+    "gasolina95": 1.437,
+    "diesel": 1.61,
+    "gasolina98": 1.599,
+    "dieselPremium": 1.692,
+    "glp": 1.225,
+    "gnc": 1.869,
+    "adblue": 0.653
+   },
+   "26": {
+    "gasolina95": 1.435,
+    "diesel": 1.655,
+    "gasolina98": 1.614,
+    "dieselPremium": 1.725,
+    "glp": 1.215,
+    "adblue": 0.899
+   },
+   "27": {
+    "gasolina95": 1.459,
+    "diesel": 1.679,
+    "gasolina98": 1.605,
+    "dieselPremium": 1.767,
+    "glp": 1.139,
+    "adblue": 0.949
+   },
+   "28": {
+    "gasolina95": 1.484,
+    "diesel": 1.659,
+    "gasolina98": 1.655,
+    "dieselPremium": 1.729,
+    "glp": 1.114,
+    "gnc": 2.149,
+    "adblue": 0.999
+   },
+   "29": {
+    "gasolina95": 1.505,
+    "diesel": 1.689,
+    "gasolina98": 1.659,
+    "dieselPremium": 1.779,
+    "glp": 1.099,
+    "gnc": 2.059,
+    "adblue": 0.974
+   },
+   "30": {
+    "gasolina95": 1.439,
+    "diesel": 1.615,
+    "gasolina98": 1.599,
+    "dieselPremium": 1.699,
+    "glp": 1.118,
+    "gnc": 2.059,
+    "adblue": 0.95
+   },
+   "31": {
+    "gasolina95": 1.399,
+    "diesel": 1.569,
+    "gasolina98": 1.609,
+    "dieselPremium": 1.719,
+    "glp": 1.154,
+    "gnc": 1.824,
+    "adblue": 0.735
+   },
+   "32": {
+    "gasolina95": 1.455,
+    "diesel": 1.669,
+    "gasolina98": 1.599,
+    "dieselPremium": 1.749,
+    "glp": 1.229,
+    "adblue": 0.999
+   },
+   "33": {
+    "gasolina95": 1.509,
+    "diesel": 1.699,
+    "gasolina98": 1.655,
+    "dieselPremium": 1.779,
+    "glp": 1.219,
+    "adblue": 1.02
+   },
+   "34": {
+    "gasolina95": 1.449,
+    "diesel": 1.669,
+    "gasolina98": 1.609,
+    "dieselPremium": 1.754,
+    "glp": 1.177,
+    "adblue": 0.949
+   },
+   "35": {
+    "gasolina95": 1.379,
+    "diesel": 1.569,
+    "gasolina98": 1.509,
+    "dieselPremium": 1.677,
+    "glp": 0.879,
+    "adblue": 1.44
+   },
+   "36": {
+    "gasolina95": 1.445,
+    "diesel": 1.655,
+    "gasolina98": 1.609,
+    "dieselPremium": 1.755,
+    "glp": 1.189,
+    "adblue": 0.99
+   },
+   "37": {
+    "gasolina95": 1.459,
+    "diesel": 1.699,
+    "gasolina98": 1.609,
+    "dieselPremium": 1.787,
+    "glp": 1.179,
+    "gnc": 1.999,
+    "adblue": 0.897
+   },
+   "38": {
+    "gasolina95": 1.429,
+    "diesel": 1.609,
+    "gasolina98": 1.553,
+    "dieselPremium": 1.719,
+    "glp": 0.879,
+    "gnc": 2.155,
+    "adblue": 1.81
+   },
+   "39": {
+    "gasolina95": 1.499,
+    "diesel": 1.689,
+    "gasolina98": 1.659,
+    "dieselPremium": 1.699,
+    "glp": 1.169,
+    "adblue": 0.99
+   },
+   "40": {
+    "gasolina95": 1.449,
+    "diesel": 1.624,
+    "gasolina98": 1.619,
+    "dieselPremium": 1.715,
+    "glp": 1.143,
+    "adblue": 0.892
+   },
+   "41": {
+    "gasolina95": 1.459,
+    "diesel": 1.659,
+    "gasolina98": 1.675,
+    "dieselPremium": 1.772,
+    "glp": 1.159,
+    "gnc": 2.181,
+    "adblue": 0.999
+   },
+   "42": {
+    "gasolina95": 1.445,
+    "diesel": 1.625,
+    "gasolina98": 1.619,
+    "dieselPremium": 1.722,
+    "glp": 1.155,
+    "adblue": 0.669
+   },
+   "43": {
+    "gasolina95": 1.449,
+    "diesel": 1.625,
+    "gasolina98": 1.609,
+    "dieselPremium": 1.725,
+    "glp": 1.159,
+    "gnc": 1.939,
+    "adblue": 0.719
+   },
+   "44": {
+    "gasolina95": 1.449,
+    "diesel": 1.647,
+    "gasolina98": 1.614,
+    "dieselPremium": 1.749,
+    "glp": 1.165,
+    "adblue": 0.819
+   },
+   "45": {
+    "gasolina95": 1.449,
+    "diesel": 1.669,
+    "gasolina98": 1.645,
+    "dieselPremium": 1.779,
+    "glp": 1.099,
+    "gnc": 1.999,
+    "adblue": 0.989
+   },
+   "46": {
+    "gasolina95": 1.427,
+    "diesel": 1.589,
+    "gasolina98": 1.679,
+    "dieselPremium": 1.719,
+    "glp": 1.154,
+    "gnc": 1.999,
+    "adblue": 0.949
+   },
+   "47": {
+    "gasolina95": 1.474,
+    "diesel": 1.649,
+    "gasolina98": 1.669,
+    "dieselPremium": 1.749,
+    "glp": 1.217,
+    "adblue": 0.903
+   },
+   "48": {
+    "gasolina95": 1.499,
+    "diesel": 1.674,
+    "gasolina98": 1.649,
+    "dieselPremium": 1.654,
+    "glp": 1.219,
+    "gnc": 1.899,
+    "adblue": 0.949
+   },
+   "49": {
+    "gasolina95": 1.455,
+    "diesel": 1.65,
+    "gasolina98": 1.605,
+    "dieselPremium": 1.729,
+    "glp": 1.215,
+    "adblue": 0.899
+   },
+   "50": {
+    "gasolina95": 1.469,
+    "diesel": 1.627,
+    "gasolina98": 1.635,
+    "dieselPremium": 1.729,
+    "glp": 1.169,
+    "gnc": 1.799,
+    "adblue": 0.899
+   },
+   "51": {
+    "gasolina95": 1.438,
+    "diesel": 1.628,
+    "gasolina98": 1.468,
+    "dieselPremium": 1.684,
+    "adblue": 1.205
+   },
+   "52": {
+    "gasolina95": 1.537,
+    "diesel": 1.667,
+    "dieselPremium": 1.707
+   },
+   "01": {
+    "gasolina95": 1.515,
+    "diesel": 1.659,
+    "gasolina98": 1.649,
+    "dieselPremium": 1.765,
+    "glp": 1.129,
+    "gnc": 2.089,
+    "adblue": 0.895
+   },
+   "02": {
+    "gasolina95": 1.459,
+    "diesel": 1.674,
+    "gasolina98": 1.619,
+    "dieselPremium": 1.769,
+    "glp": 1.155,
+    "gnc": 2.059,
+    "adblue": 0.999
+   },
+   "03": {
+    "gasolina95": 1.505,
+    "diesel": 1.625,
+    "gasolina98": 1.665,
+    "dieselPremium": 1.719,
+    "glp": 1.138,
+    "gnc": 2.005,
+    "adblue": 0.969
+   },
+   "04": {
+    "gasolina95": 1.439,
+    "diesel": 1.629,
+    "gasolina98": 1.619,
+    "dieselPremium": 1.775,
+    "glp": 1.155,
+    "adblue": 0.899
+   },
+   "05": {
+    "gasolina95": 1.489,
+    "diesel": 1.669,
+    "gasolina98": 1.649,
+    "dieselPremium": 1.769,
+    "glp": 1.159,
+    "adblue": 0.9
+   },
+   "06": {
+    "gasolina95": 1.439,
+    "diesel": 1.629,
+    "gasolina98": 1.619,
+    "dieselPremium": 1.779,
+    "glp": 1.215,
+    "adblue": 0.899
+   },
+   "08": {
+    "gasolina95": 1.457,
+    "diesel": 1.589,
+    "gasolina98": 1.655,
+    "dieselPremium": 1.675,
+    "glp": 1.205,
+    "gnc": 2.069,
+    "adblue": 0.857
+   },
+   "09": {
+    "gasolina95": 1.467,
+    "diesel": 1.659,
+    "gasolina98": 1.649,
+    "dieselPremium": 1.752,
+    "glp": 1.159,
+    "gnc": 1.787,
+    "adblue": 0.844
+   },
+   "07": {
+    "gasolina95": 1.545,
+    "diesel": 1.669,
+    "gasolina98": 1.669,
+    "dieselPremium": 1.789,
+    "glp": 1.149,
+    "adblue": 1.255
+   }
+  }
  }
 ]
